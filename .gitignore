@@ -7,3 +7,6 @@ dist/
 
 # local tooling
 .atl/
+
+# private CV (phone number, photo)
+cv/
