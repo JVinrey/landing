@@ -1,0 +1,60 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import StackGlyph from "./icons/StackGlyph.astro";
+import { stack } from "../data/profile";
+---
+
+<section id="stack">
+  <div class="wrap">
+    <SectionHeading path="tecnologias" title="Tecnologías y herramientas" />
+    <div class="stack">
+      {stack.map((group) => (
+        <div class="card reveal glow">
+          <h3>{group.name}</h3>
+          <ul class="items">
+            {group.items.map((item) => (
+              <li class="item" style={item.glow ? `--brand:${item.glow}` : undefined}>
+                {item.icon && (
+                  <span class="logo">
+                    <img src={`/stack/${item.icon}`} alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async" />
+                  </span>
+                )}
+                {!item.icon && item.glyph && (
+                  <span class="logo"><StackGlyph name={item.glyph} color={item.glow} /></span>
+                )}
+                {item.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  h3 { font-size: 1rem; font-family: var(--font-mono); font-weight: 400; color: var(--cyan); margin-bottom: 1rem; }
+
+  .items { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .item {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: var(--font-mono); font-size: .78rem; color: var(--chip);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: .4rem .65rem;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .logo { position: relative; display: inline-flex; width: 18px; height: 18px; }
+  /* Soft brand-colored glow behind the logo */
+  .logo::before {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    background: radial-gradient(circle, var(--brand, transparent), transparent 70%);
+    opacity: .35; transition: opacity .2s ease;
+  }
+  .logo img, .logo :global(svg) { position: relative; width: 18px; height: 18px; }
+  .item:hover { transform: translateY(-1px); border-color: #33406b; }
+  .item:hover .logo::before { opacity: .7; }
+
+  @media (max-width: 920px) { .stack { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .stack { grid-template-columns: 1fr; } }
+</style>

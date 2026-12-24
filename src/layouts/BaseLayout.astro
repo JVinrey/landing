@@ -1,0 +1,90 @@
+---
+import "../styles/global.css";
+import Splash from "../components/Splash.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Runs before first paint: decides between the splash and an immediate start.
+      (function () {
+        var root = document.documentElement;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem("jv-splash") === "1"; } catch (e) {}
+        root.classList.add("js");
+        if (reduce || seen) {
+          root.classList.add("ready");
+          return;
+        }
+        root.classList.add("has-splash");
+        // Failsafe: never leave the page hidden if the splash script fails to load
+        setTimeout(function () {
+          root.classList.add("ready");
+          root.classList.remove("has-splash");
+          document.querySelectorAll("[inert]").forEach(function (el) { el.removeAttribute("inert"); });
+        }, 4000);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Splash />
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <slot />
+
+    <script>
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Reveal .reveal elements as they enter the viewport; cards entering together stagger by 80ms
+      const items = document.querySelectorAll(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries
+              .filter((e) => e.isIntersecting)
+              .forEach((e, i) => {
+                io.unobserve(e.target);
+                window.setTimeout(() => e.target.classList.add("visible"), i * 80);
+              });
+          },
+          { threshold: 0.12 },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+
+      // Cursor-following glow on cards (mouse and pen only, not touch)
+      if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.addEventListener("pointermove", (e) => {
+          const card = (e.target as Element | null)?.closest<HTMLElement>(".glow");
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      }
+    </script>
+  </body>
+</html>

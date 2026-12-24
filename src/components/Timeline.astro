@@ -1,0 +1,40 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { experience } from "../data/profile";
+---
+
+<section id="experiencia">
+  <div class="wrap">
+    <SectionHeading path="experiencia" title="Experiencia y formación" />
+    <ol class="timeline">
+      {experience.map((entry) => (
+        <li class:list={["entry", "reveal", { edu: entry.kind === "education" }]}>
+          <h3>{entry.title}</h3>
+          <p class="meta">{entry.meta}</p>
+          {entry.bullets && (
+            <ul>
+              {entry.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+          {entry.text && <p>{entry.text}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline { list-style: none; border-left: 1px solid var(--border); margin-left: .35rem; }
+  .entry { position: relative; padding: 0 0 2.75rem 2rem; }
+  .entry:last-child { padding-bottom: 0; }
+  .entry::before {
+    content: ""; position: absolute; left: -.4rem; top: .45rem;
+    width: .8rem; height: .8rem; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--cyan);
+  }
+  .entry.edu::before { border-color: var(--orange); }
+  .meta { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); margin-block: .35rem .9rem; }
+  ul { padding-left: 1.1rem; }
+  ul li { padding-bottom: .35rem; }
+  ul li::marker { color: var(--cyan); }
+</style>

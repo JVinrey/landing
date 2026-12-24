@@ -1,0 +1,10 @@
+---
+interface Props {
+  path: string;
+  title: string;
+}
+const { path, title } = Astro.props;
+---
+
+<p class="eyebrow"><b>~/</b>{path}</p>
+<h2>{title}</h2>

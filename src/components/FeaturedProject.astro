@@ -1,0 +1,70 @@
+---
+import ProjectIcon from "./icons/ProjectIcon.astro";
+import type { FeaturedProject } from "../data/profile";
+
+interface Props {
+  project: FeaturedProject;
+}
+const { project } = Astro.props;
+---
+
+<article class="card featured reveal glow" style={`--accent:${project.accent}`}>
+  <div class="main">
+    <div class="meta"><span class="label">{project.number}</span><span class="chip live">{project.status}</span></div>
+    <h3>{project.title}</h3>
+    <p class="desc">{project.description}</p>
+    <div class="chips">
+      {project.tech.map((t) => <span class="chip tech">{t}</span>)}
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href={project.url} target="_blank" rel="noopener">{project.cta} ↗</a>
+    </div>
+  </div>
+  <div class="side">
+    <ProjectIcon name={project.icon} class="art" />
+    <div class="metric"><strong>{project.metric.value}<em>{project.metric.suffix}</em></strong>{project.metric.label}</div>
+  </div>
+</article>
+
+<style>
+  .featured {
+    --glow-color: color-mix(in srgb, var(--accent) 75%, var(--cyan));
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem;
+    padding: 2.4rem; margin-bottom: 1.25rem; border-radius: 14px;
+    background:
+      radial-gradient(30rem 16rem at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      var(--surface);
+  }
+  .featured::after {
+    content: ""; position: absolute; bottom: -1px; left: 6%;
+    width: 35%; height: 3px; border-radius: 3px; background: var(--accent);
+    transition: width .35s ease;
+  }
+  .featured:hover::after { width: 60%; }
+
+  .meta { display: flex; align-items: center; gap: .75rem; }
+  .label { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+  h3 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; margin-block: .9rem .75rem; }
+  .desc { font-family: var(--font-mono); font-size: .98rem; line-height: 1.6; color: var(--soft); max-width: 52ch; }
+  .chips { margin-top: 1.4rem; }
+  .tech { border-color: transparent; background: var(--surface-2); color: var(--chip); font-size: .78rem; padding: .3rem .7rem; }
+  .actions { margin-top: 1.75rem; }
+
+  .side {
+    border-left: 1px solid var(--border); padding-left: 2rem;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem;
+  }
+  .featured :global(.art) { width: 140px; height: 140px; }
+  .metric strong { display: block; font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--text); }
+  .metric em { font-style: normal; color: var(--orange); }
+
+  @media (max-width: 920px) {
+    .featured { grid-template-columns: 1fr; }
+    .side { border-left: 0; border-top: 1px solid var(--border); padding: 1.5rem 0 0; flex-direction: row; align-items: center; }
+    .featured :global(.art) { width: 96px; height: 96px; }
+  }
+  @media (max-width: 680px) {
+    .featured { padding: 1.4rem; }
+    .featured :global(.art) { width: 56px; height: 56px; }
+  }
+</style>

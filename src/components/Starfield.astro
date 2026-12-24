@@ -1,0 +1,67 @@
+---
+// Decorative hero background: twinkling stars and two comets.
+// Positions are deterministic so every build renders the same sky.
+interface Star {
+  x: number;
+  y: number;
+  size: number;
+  opacity: number;
+  duration: number;
+  delay: number;
+}
+
+const stars: Star[] = Array.from({ length: 70 }, (_, i) => {
+  const x = ((i * 197 + 53) % 1270) / 12.7;
+  const y = ((i * 131 + 17) % 710) / 7.1;
+  return {
+    x,
+    y,
+    size: i % 7 === 0 ? 3 : i % 3 === 0 ? 2 : 1,
+    // Dimmer on the left half so the hero copy stays readable
+    opacity: x > 50 ? 0.9 : 0.4,
+    duration: 2 + (i % 5),
+    delay: -((i * 0.37) % 4),
+  };
+});
+
+const starStyle = (s: Star) =>
+  `left:${s.x.toFixed(2)}%;top:${s.y.toFixed(2)}%;width:${s.size}px;height:${s.size}px;` +
+  `opacity:${s.opacity};animation-duration:${s.duration}s;animation-delay:${s.delay.toFixed(2)}s`;
+---
+
+<div class="starfield" aria-hidden="true">
+  {stars.map((s) => <span class="star" style={starStyle(s)} />)}
+  <div class="track" style="top:12%;transform:rotate(14deg)">
+    <div class="move" style="animation-duration:9s"><span class="comet blue" /></div>
+  </div>
+  <div class="track" style="top:52%;transform:rotate(9deg)">
+    <div class="move" style="animation-duration:13s;animation-delay:4s"><span class="comet peach" /></div>
+  </div>
+</div>
+
+<style>
+  .starfield {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background: radial-gradient(50rem 32rem at 80% 40%, rgba(14, 26, 51, .9), transparent 70%);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .45), #000 60%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, .45), #000 60%);
+  }
+  .star {
+    position: absolute; border-radius: 50%; background: #e6f7ff;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle { 50% { opacity: .15; } }
+
+  .track { position: absolute; left: 0; width: 100%; transform-origin: left top; }
+  .move { width: 100%; opacity: 0; animation: comet linear infinite; }
+  .comet { display: block; width: 220px; height: 2px; border-radius: 2px; }
+  .comet.blue { background: linear-gradient(90deg, transparent, #86dcff); }
+  .comet.peach { width: 160px; background: linear-gradient(90deg, transparent, var(--peach)); }
+  @keyframes comet {
+    from { transform: translateX(-20%); opacity: 0; }
+    8% { opacity: 1; }
+    35% { opacity: 1; }
+    45% { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(120%); opacity: 0; }
+  }
+</style>

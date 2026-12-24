@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Timeline from "../components/Timeline.astro";
+import Stack from "../components/Stack.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/profile";
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Projects />
+    <Timeline />
+    <Stack />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

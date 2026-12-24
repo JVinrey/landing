@@ -1,0 +1,15 @@
+---
+import { footer } from "../data/profile";
+---
+
+<footer>
+  <div class="wrap">
+    <span>{footer.copyright}</span>
+    <span>{footer.motto}</span>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--border); padding-block: 1.75rem; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+  .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+</style>

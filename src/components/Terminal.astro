@@ -1,0 +1,58 @@
+---
+// Static "cat sobre-mi.yaml" window; lines appear one after another.
+const lines: string[] = [
+  `<span class="p">$</span> cat sobre-mi.yaml`,
+  `<span class="k">usuario:</span> JVinrey`,
+  `<span class="k">carrera:</span> Ingeniería de Software <span class="c"># 7mo semestre</span>`,
+  `<span class="k">rol:</span> Full Stack Developer`,
+  `<span class="k">trabajo:</span> Full Stack y QA en Trillion Quest`,
+  `<span class="k">fuerte:</span> Frontend &amp; Web Design`,
+  `<span class="k">filosofia:</span> <span class="s">"Interfaces intuitivas con flujo moderno de IA"</span>`,
+  `<span class="k">stack_actual:</span>`,
+  `  <span class="k">frontend:</span> <span class="s">[Next.js, React, Tailwind, TypeScript]</span>`,
+  `  <span class="k">backend:</span>  <span class="s">[Node.js, PostgreSQL, Supabase, Prisma]</span>`,
+  `  <span class="k">ai_flow:</span>  <span class="s">[Claude, Kiro, Gemini, Codex]</span>`,
+];
+const delay = (i: number) => `animation-delay:${(0.2 + i * 0.2 + (i > 0 ? 0.1 : 0)).toFixed(1)}s`;
+---
+
+<div
+  class="terminal"
+  role="img"
+  aria-label="Perfil en formato de terminal: Ingeniería de Software, séptimo semestre; desarrollador full stack y QA en Trillion Quest; fortaleza en frontend y diseño web."
+>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>josue@manta: ~/sobre-mi.yaml</span></div>
+  <pre aria-hidden="true">{lines.map((line, i) => <span class="line" style={delay(i)} set:html={line} />)}<span class="line" style="animation-delay:2.4s"><span class="p">$</span> <span class="cursor"></span></span></pre>
+</div>
+
+<style>
+  .terminal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 30px 80px -30px rgba(0, 170, 255, .25);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex; align-items: center; gap: .45rem;
+    padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface-2);
+  }
+  .bar i { width: .7rem; height: .7rem; border-radius: 50%; }
+  .bar i:nth-child(1) { background: #ff5f57; }
+  .bar i:nth-child(2) { background: #febc2e; }
+  .bar i:nth-child(3) { background: #28c840; }
+  .bar span { margin-left: .75rem; font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+  pre {
+    font-family: var(--font-mono); font-size: .86rem; line-height: 1.85;
+    padding: 1.25rem 1.4rem 1.5rem; color: var(--text); white-space: pre-wrap;
+  }
+  .line { display: block; }
+  /* Lines wait for the splash, then slide in one by one */
+  :global(.js:not(.ready)) .line { opacity: 0; }
+  :global(.ready) .line { animation: show .35s ease backwards; }
+  pre :global(.k) { color: var(--cyan); }
+  pre :global(.s) { color: var(--peach); }
+  pre :global(.p) { color: var(--orange); }
+  pre :global(.c) { color: var(--muted); }
+  .cursor { display: inline-block; width: .55rem; height: 1rem; background: var(--cyan); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes show { from { opacity: 0; transform: translateX(-6px); } }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josué Vinces Reyes, desarrollador frontend y QA</title>
+<meta name="description" content="Desarrollador frontend y QA en Manta, Ecuador. Apps web y móviles, y un juego 3D que se controla con las manos.">
+<meta name="theme-color" content="#1F5F8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #1F5F8F;
+  --azul-claro: #DCEBF5;
+  --tinta: #12283A;
+  --suave: #48606F;
+  --amarillo: #FFD24A;
+  --blanco: #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--blanco);
+}
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; }
+main :focus-visible { outline-color: var(--azul); }
+.ancho { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Portada */
+.portada { background: var(--azul); color: var(--blanco); }
+.menu {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.75rem;
+  justify-content: flex-end; padding-block: 1.5rem;
+}
+.menu a { text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.portada-grid {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  gap: 3rem; align-items: center; padding-block: 1.5rem 4.5rem;
+}
+h1 {
+  font-size: clamp(3.25rem, 8.5vw, 6.75rem);
+  font-weight: 800; line-height: .92; letter-spacing: -.035em;
+}
+.intro { font-size: 1.35rem; line-height: 1.45; max-width: 32ch; margin-block: 1.75rem 2rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+.boton {
+  background: var(--amarillo); color: var(--tinta);
+  font-weight: 600; text-decoration: none;
+  padding: .8rem 1.4rem; border-radius: 6px;
+}
+.boton:hover { background: var(--blanco); }
+.portada .boton:focus-visible { outline-color: var(--blanco); }
+
+/* Mano */
+.mano svg { display: block; width: min(100%, 400px); margin-inline: auto; overflow: visible; }
+.piel { fill: none; stroke: #3F82B3; stroke-width: 50; stroke-linecap: round; stroke-linejoin: round; }
+.palma { fill: #3F82B3; }
+.hueso { fill: none; stroke: var(--blanco); stroke-width: 3; stroke-linejoin: round; }
+.punto { fill: var(--amarillo); }
+.dedo { cursor: pointer; outline: none; }
+.dedo:hover .piel, .dedo[aria-pressed="true"] .piel { stroke: #67A3CE; }
+.dedo:focus-visible .hueso { stroke: var(--amarillo); stroke-width: 7; }
+.lectura { min-height: 5.5rem; margin-top: 1.25rem; text-align: center; }
+.lectura strong { display: block; font-size: 1.35rem; }
+
+/* Secciones */
+section { padding-block: 5rem; }
+h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -.025em;
+  margin-bottom: 2rem;
+}
+h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+p { max-width: 62ch; }
+.tecnologia { color: var(--suave); font-size: 1rem; }
+
+.destacado {
+  background: var(--azul-claro);
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  display: grid; grid-template-columns: 1.6fr 1fr;
+  gap: 2.5rem; align-items: end;
+}
+.destacado h3 { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 800; letter-spacing: -.03em; }
+.destacado p { margin-top: 1rem; }
+.destacado .boton { display: inline-block; margin-top: 1.5rem; background: var(--azul); color: var(--blanco); }
+.destacado .boton:hover { background: var(--tinta); }
+.cifra strong { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1.1; }
+
+.lista { list-style: none; padding: 0; margin-top: 1rem; }
+.lista li {
+  display: grid; grid-template-columns: 1fr 1.7fr auto;
+  gap: .5rem 2rem; padding-block: 1.75rem;
+  border-bottom: 1px solid #B9CFDD;
+}
+.lista .tecnologia { margin-top: .4rem; }
+
+.trabajo { background: var(--tinta); color: var(--blanco); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.dos h2 { margin-bottom: 0; }
+.trabajo .fecha { color: #B9CFDD; margin-block: .25rem 1rem; }
+.trabajo p + p { margin-top: .75rem; }
+.trabajo .bloque + .bloque { margin-top: 2.5rem; }
+
+dl { display: grid; grid-template-columns: 1fr 2.7fr; gap: 1rem 2rem; }
+dt { font-weight: 600; }
+
+.contacto { background: var(--amarillo); }
+.contacto .correo {
+  display: inline-block; margin-block: 1.5rem;
+  font-size: clamp(1.35rem, 4.5vw, 2.75rem);
+  font-weight: 600; overflow-wrap: anywhere;
+}
+.redes { display: flex; gap: 1.75rem; }
+footer { padding-block: 1.75rem; color: var(--suave); font-size: 1rem; }
+
+@media (max-width: 800px) {
+  .portada-grid, .destacado, .dos { grid-template-columns: 1fr; }
+  .mano svg { width: min(78%, 320px); }
+  .lista li, dl { grid-template-columns: 1fr; }
+  dl { gap: .15rem; }
+  dd { margin-bottom: 1.1rem; }
+  section { padding-block: 3.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <nav class="menu ancho" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#trabajo">Experiencia</a>
+    <a href="#tecnologias">Tecnologías</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="portada-grid ancho">
+    <div>
+      <h1>Josué Vinces Reyes</h1>
+      <p class="intro">Desarrollo interfaces y pruebo que funcionen. Hago apps web y móviles, y un juego 3D que se controla con las manos.</p>
+      <div class="acciones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a href="mailto:josuvince@gmail.com">Escríbeme</a>
+      </div>
+    </div>
+    <div class="mano">
+      <svg id="mano" viewBox="-10 10 420 510" role="group" aria-label="Mano interactiva: cada dedo muestra un proyecto"></svg>
+      <div class="lectura" id="lectura" aria-live="polite">
+        <strong>Cinco dedos, cinco proyectos</strong>
+        Toca un dedo para ver cuál es.
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="proyectos">
+    <div class="ancho">
+      <h2>Proyectos</h2>
+
+      <article class="destacado">
+        <div>
+          <h3>Spellhands</h3>
+          <p>Un juego de navegador en primera persona: la cámara reconoce tu mano y con ella lanzas hechizos. También se juega con mouse o en el celular. Dirijo el diseño y el desarrollo con IA, usando Claude Code.</p>
+          <a class="boton" href="https://spellhands.vercel.app" target="_blank" rel="noopener">Jugar Spellhands</a>
+        </div>
+        <div class="cifra">
+          <strong>Más de 3.000</strong>
+          pruebas automáticas
+          <p class="tecnologia">TypeScript, Three.js, MediaPipe y Vitest</p>
+        </div>
+      </article>
+
+      <ul class="lista">
+        <li>
+          <h3>RifaMaster</h3>
+          <div>
+            <p>Rifas digitales. El comprador elige sus números en un tablero y los pide por WhatsApp; el organizador gestiona todo desde su panel.</p>
+            <p class="tecnologia">Next.js, TypeScript, Prisma y PostgreSQL</p>
+          </div>
+          <a href="https://github.com/JVinrey/Rifs" target="_blank" rel="noopener" aria-label="Ver código de RifaMaster">Ver código</a>
+        </li>
+        <li>
+          <h3>Mano Dura</h3>
+          <div>
+            <p>App móvil para una tienda de barrio, hecha en equipo. Me encargué de la base de la app, las notificaciones push y los roles de usuario.</p>
+            <p class="tecnologia">React Native, Expo y SQLite</p>
+          </div>
+          <a href="https://github.com/JVinrey/Mano-Dura" target="_blank" rel="noopener" aria-label="Ver código de Mano Dura">Ver código</a>
+        </li>
+        <li>
+          <h3>Finger Operations</h3>
+          <div>
+            <p>Una calculadora que se usa con los dedos: los detecta con la cámara web y resuelve la operación.</p>
+            <p class="tecnologia">Python, OpenCV y MediaPipe</p>
+          </div>
+          <a href="https://github.com/JVinrey/finger-operations" target="_blank" rel="noopener" aria-label="Ver código de Finger Operations">Ver código</a>
+        </li>
+        <li>
+          <h3>AudioCraft</h3>
+          <div>
+            <p>App móvil para recortar audios y notas de voz, y cambiarles la velocidad.</p>
+            <p class="tecnologia">Kotlin y Jetpack Compose</p>
+          </div>
+          <a href="https://github.com/JVinrey/AudioCraft" target="_blank" rel="noopener" aria-label="Ver código de AudioCraft">Ver código</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="trabajo" class="trabajo">
+    <div class="ancho dos">
+      <h2>Construyo y también busco lo que falla</h2>
+      <div>
+        <div class="bloque">
+          <h3>QA y desarrollo frontend en Trillion Quest</h3>
+          <p class="fecha">Desde junio de 2026, jornada completa</p>
+          <p>Hago pruebas funcionales, identifico errores y los reporto al equipo.</p>
+          <p>También desarrollo nuevas funcionalidades, rediseño páginas y mejoro el frontend con apoyo de modelos de IA.</p>
+        </div>
+        <div class="bloque">
+          <h3>Ingeniería en Software</h3>
+          <p class="fecha">Desde 2023, séptimo semestre</p>
+          <p>Universidad Laica Eloy Alfaro de Manabí, en Manta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologias">
+    <div class="ancho">
+      <h2>Con qué trabajo</h2>
+      <dl>
+        <dt>Frontend</dt>
+        <dd>TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML y CSS</dd>
+        <dt>Móvil</dt>
+        <dd>React Native y Expo</dd>
+        <dt>Backend y datos</dt>
+        <dd>Node.js, NestJS, Supabase, PostgreSQL y Prisma</dd>
+        <dt>Calidad de software</dt>
+        <dd>Pruebas funcionales, reporte de errores y pruebas automáticas</dd>
+        <dt>Herramientas</dt>
+        <dd>Git, GitHub, Docker y Vercel</dd>
+        <dt>Inteligencia artificial</dt>
+        <dd>Claude, Gemini, Codex y Kiro para programar, revisar y resolver problemas</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="ancho">
+      <h2>¿Tienes un proyecto o una vacante?</h2>
+      <p>Cuéntame qué necesitas. Estoy en Manta, Ecuador.</p>
+      <a class="correo" href="mailto:josuvince@gmail.com">josuvince@gmail.com</a>
+      <div class="redes">
+        <a href="https://www.linkedin.com/in/jvinrey/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/JVinrey" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="ancho">Josué Vinces Reyes, 2026</div></footer>
+
+<script>
+(() => {
+  // Cada dedo: nudillo fijo, posición extendida y posición doblada
+  const dedos = [
+    { nombre: "Spellhands", texto: "Juego 3D con gestos de la mano",
+      base: [140,430], abierto: [[90,365],[55,305],[25,250]], doblado: [[110,375],[150,345],[195,340]] },
+    { nombre: "RifaMaster", texto: "Rifas digitales con pedidos por WhatsApp",
+      base: [140,275], abierto: [[122,190],[114,135],[108,85]], doblado: [[132,222],[146,268],[156,312]] },
+    { nombre: "Mano Dura", texto: "App móvil para una tienda de barrio",
+      base: [200,258], abierto: [[198,160],[197,98],[196,42]], doblado: [[200,205],[204,258],[206,308]] },
+    { nombre: "Finger Operations", texto: "Calculadora que se usa con los dedos",
+      base: [258,272], abierto: [[270,185],[277,130],[283,80]], doblado: [[263,220],[256,270],[250,314]] },
+    { nombre: "AudioCraft", texto: "Editor móvil de audios y notas de voz",
+      base: [312,305], abierto: [[338,245],[354,205],[368,165]], doblado: [[322,262],[306,300],[294,335]] }
+  ];
+
+  const svg = document.getElementById("mano");
+  const lectura = document.getElementById("lectura");
+  const inicial = lectura.innerHTML;
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const crear = (tipo, attrs, padre) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tipo);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    padre.appendChild(el);
+    return el;
+  };
+
+  // Palma
+  const palma = "210,480 140,430 140,275 200,258 258,272 312,305";
+  crear("polygon", { points: palma, class: "piel palma", style: "fill:#3F82B3" }, svg);
+  crear("polygon", { points: palma, class: "hueso" }, svg);
+  crear("circle", { cx: 210, cy: 480, r: 8, class: "punto" }, svg);
+
+  dedos.forEach((d, i) => {
+    d.t = 0;
+    d.meta = 0;
+    d.g = crear("g", { class: "dedo", role: "button", tabindex: 0,
+      "aria-pressed": "false", "aria-label": "Mostrar " + d.nombre }, svg);
+    d.piel = crear("polyline", { class: "piel" }, d.g);
+    d.hueso = crear("polyline", { class: "hueso" }, d.g);
+    d.puntos = [0,1,2,3].map(() => crear("circle", { r: 8, class: "punto" }, d.g));
+    d.g.addEventListener("click", () => elegir(i));
+    d.g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(i); }
+    });
+    dibujar(d);
+  });
+
+  function dibujar(d) {
+    const pts = [d.base, ...d.abierto.map((p, i) =>
+      p.map((v, eje) => v + (d.doblado[i][eje] - v) * d.t))];
+    const linea = pts.map(p => p.join(",")).join(" ");
+    d.piel.setAttribute("points", linea);
+    d.hueso.setAttribute("points", linea);
+    pts.forEach((p, i) => {
+      d.puntos[i].setAttribute("cx", p[0]);
+      d.puntos[i].setAttribute("cy", p[1]);
+    });
+  }
+
+  let cuadro;
+  function animar() {
+    let pendiente = false;
+    dedos.forEach(d => {
+      const falta = d.meta - d.t;
+      if (sinMovimiento.matches || Math.abs(falta) < .005) d.t = d.meta;
+      else { d.t += falta * .2; pendiente = true; }
+      dibujar(d);
+    });
+    if (pendiente) cuadro = requestAnimationFrame(animar);
+  }
+
+  function elegir(n) {
+    const cerrar = dedos[n].meta === 1;
+    dedos.forEach((d, i) => {
+      d.meta = i === n && !cerrar ? 1 : 0;
+      d.g.setAttribute("aria-pressed", String(d.meta === 1));
+    });
+    lectura.innerHTML = cerrar ? inicial
+      : "<strong>" + dedos[n].nombre + "</strong>" + dedos[n].texto;
+    cancelAnimationFrame(cuadro);
+    animar();
+  }
+})();
+</script>
+</body>
+</html>

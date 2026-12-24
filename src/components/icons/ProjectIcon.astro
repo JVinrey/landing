@@ -1,0 +1,147 @@
+---
+// Decorative project illustrations in the README palette.
+// Each one has a single subtle loop; under reduced motion the global rule
+// stops it and every element keeps its finished look.
+import type { ProjectIconName } from "../../data/profile";
+
+interface Props {
+  name: ProjectIconName;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+
+// RifaMaster: 4x4 board, the checked cells pop in one after another
+const cells = Array.from({ length: 16 }, (_, i) => ({ x: 6 + (i % 4) * 22, y: 6 + Math.floor(i / 4) * 22, i }));
+const checked = [1, 6, 8, 11, 14];
+
+// AudioCraft: waveform bar heights
+const bars = [18, 34, 52, 30, 64, 42, 58, 26, 40, 20];
+---
+
+<svg class:list={["icon", className]} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+  {name === "spellhands" && (
+    <g>
+      <circle cx="48" cy="48" r="34" fill="#2b2252" />
+      <circle cx="48" cy="48" r="34" fill="none" stroke="#a07cf0" stroke-opacity=".35" stroke-width="1.5" />
+      <circle class="planet" cx="48" cy="48" r="19" fill="#ff6b35" />
+      <circle cx="42" cy="42" r="7" fill="#ffb08c" opacity=".85" />
+      <circle cx="56" cy="55" r="3" fill="#e0552a" />
+      <g class="orbit">
+        <circle cx="48" cy="6" r="3" fill="#ffb08c" />
+        <circle cx="88" cy="56" r="2.5" fill="#ff6b35" />
+        <circle cx="14" cy="70" r="2" fill="#00d4ff" />
+      </g>
+    </g>
+  )}
+
+  {name === "rifamaster" && (
+    <g>
+      {cells.map((c) =>
+        checked.includes(c.i) ? (
+          <g>
+            <rect x={c.x} y={c.y} width="18" height="18" rx="4" fill="#2bb673" />
+            <path
+              class="check"
+              style={`animation-delay:${checked.indexOf(c.i) * 0.35}s`}
+              d={`M${c.x + 4.5} ${c.y + 9.5} l3.5 3.5 l6 -7`}
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+        ) : (
+          <rect x={c.x} y={c.y} width="18" height="18" rx="4" fill="#17302a" stroke="#2c5446" stroke-width="1.2" />
+        ),
+      )}
+    </g>
+  )}
+
+  {name === "mano-dura" && (
+    <g>
+      <rect x="27" y="6" width="42" height="84" rx="9" fill="#10131d" stroke="#5a6488" stroke-width="3" />
+      <rect x="41" y="12" width="14" height="3" rx="1.5" fill="#5a6488" />
+      <rect x="33" y="22" width="30" height="16" rx="5" fill="#00aaff" />
+      <rect x="37" y="27" width="5" height="5" rx="2.5" fill="#e8ecf8" />
+      <rect x="45" y="27" width="14" height="2.5" rx="1.25" fill="#e8ecf8" />
+      <rect x="45" y="32" width="9" height="2.5" rx="1.25" fill="#bfe9ff" />
+      <rect class="shimmer" style="animation-delay:0s" x="33" y="46" width="30" height="4" rx="2" fill="#3a4262" />
+      <rect class="shimmer" style="animation-delay:.3s" x="33" y="56" width="24" height="4" rx="2" fill="#3a4262" />
+      <rect class="shimmer" style="animation-delay:.6s" x="33" y="66" width="28" height="4" rx="2" fill="#3a4262" />
+    </g>
+  )}
+
+  {name === "finger-operations" && (
+    <g>
+      <g fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round">
+        <path d="M6 18 V6 H18" />
+        <path d="M78 6 H90 V18" />
+        <path d="M6 78 V90 H18" />
+        <path d="M78 90 H90 V78" />
+      </g>
+      <g fill="#ffb08c">
+        <rect x="30" y="20" width="8" height="34" rx="4" />
+        <rect x="40" y="14" width="8" height="40" rx="4" />
+        <rect x="50" y="16" width="8" height="38" rx="4" />
+        <rect x="60" y="24" width="8" height="30" rx="4" />
+        <rect x="20" y="44" width="8" height="22" rx="4" transform="rotate(-35 24 55)" />
+        <rect x="28" y="44" width="40" height="34" rx="10" />
+      </g>
+      <line class="scan" x1="12" y1="30" x2="84" y2="30" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  )}
+
+  {name === "audiocraft" && (
+    <g>
+      <rect x="30" y="14" width="34" height="68" rx="4" fill="#ff6b35" fill-opacity=".12" />
+      {bars.map((h, i) => (
+        <rect
+          class="bar"
+          style={`animation-delay:${(i * 0.12).toFixed(2)}s`}
+          x={9 + i * 8}
+          y={48 - h / 2}
+          width="5"
+          height={h}
+          rx="2.5"
+          fill={i >= 3 && i <= 6 ? "#ff6b35" : "#a8532f"}
+        />
+      ))}
+      <g fill="#ffb08c">
+        <rect x="28.5" y="10" width="3" height="76" rx="1.5" />
+        <rect x="62.5" y="10" width="3" height="76" rx="1.5" />
+        <rect x="25" y="8" width="10" height="8" rx="2.5" />
+        <rect x="59" y="80" width="10" height="8" rx="2.5" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .icon { display: block; flex: none; overflow: visible; }
+
+  /* Spellhands: slow orbit and a soft glow */
+  .orbit { transform-box: view-box; transform-origin: 48px 48px; animation: orbit 14s linear infinite; }
+  .planet { filter: drop-shadow(0 0 6px rgba(255, 107, 53, .55)); }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+
+  /* RifaMaster: checks pop in, in sequence */
+  .check { transform-box: fill-box; transform-origin: center; animation: pop 4s ease-out infinite; }
+  @keyframes pop {
+    0% { transform: scale(0); }
+    8% { transform: scale(1.25); }
+    14%, 100% { transform: scale(1); }
+  }
+
+  /* Mano Dura: screen lines light up in turn */
+  .shimmer { animation: shimmer 2.4s ease-in-out infinite; }
+  @keyframes shimmer { 30% { fill: #6f7aa6; } }
+
+  /* Finger Operations: scan line sweeps the hand */
+  .scan { filter: drop-shadow(0 0 4px #00d4ff); animation: scan 2.8s ease-in-out infinite alternate; }
+  @keyframes scan { to { transform: translateY(44px); } }
+
+  /* AudioCraft: bars pulse */
+  .bar { transform-box: fill-box; transform-origin: center; animation: pulse-bar 1.6s ease-in-out infinite; }
+  @keyframes pulse-bar { 50% { transform: scaleY(.55); } }
+</style>

@@ -1,0 +1,85 @@
+---
+// Boot-style splash shown once per browser session.
+// It stays hidden unless the inline <head> script adds `has-splash` to <html>,
+// so visitors without JS or with reduced motion never see it.
+---
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="boot">
+    <p class="mono-gram">J<span>V</span></p>
+    <div class="log">
+      <p style="animation-delay:.25s"><span class="p">$</span> ./init portfolio --user JVinrey</p>
+      <p style="animation-delay:.55s">&gt; cargando proyectos...</p>
+      <p style="animation-delay:.85s">&gt; compilando stack...</p>
+      <p style="animation-delay:1.2s">&gt; listo <span class="ok">✓</span></p>
+    </div>
+    <div class="bar"><span></span></div>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const splash = document.getElementById("splash");
+
+  if (splash && root.classList.contains("has-splash")) {
+    const blocked = [".skip", "header.topbar", "main", "footer"]
+      .map((sel) => document.querySelector(sel))
+      .filter((el): el is Element => el !== null);
+    blocked.forEach((el) => el.setAttribute("inert", ""));
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      try {
+        sessionStorage.setItem("jv-splash", "1");
+      } catch {
+        /* storage unavailable: the splash will simply show again next visit */
+      }
+      blocked.forEach((el) => el.removeAttribute("inert"));
+      splash.classList.add("leaving");
+      root.classList.add("ready");
+      window.setTimeout(() => {
+        splash.remove();
+        root.classList.remove("has-splash");
+      }, 500);
+    };
+
+    const timer = window.setTimeout(finish, 1800);
+    splash.addEventListener("click", finish);
+  }
+</script>
+
+<style>
+  .splash { display: none; }
+  :global(.has-splash) .splash {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg); cursor: pointer;
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  :global(.has-splash) body { overflow: hidden; }
+  .splash.leaving { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+
+  .boot { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1.5rem; }
+  .mono-gram {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 10vw, 5rem);
+    line-height: 1; color: var(--text); letter-spacing: -.02em;
+    text-shadow: 0 0 32px rgba(0, 212, 255, .45);
+    animation: appear .5s ease backwards;
+  }
+  .mono-gram span { color: var(--orange); }
+  .log { font-family: var(--font-mono); font-size: .9rem; line-height: 1.9; color: var(--soft); min-width: min(22rem, 80vw); }
+  .log p { animation: appear .25s ease backwards; }
+  .p { color: var(--orange); }
+  .ok { color: var(--ok); }
+  .bar { width: min(22rem, 80vw); height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .bar span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--orange));
+    animation: fill 1.5s ease-out backwards;
+  }
+  @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes fill { from { width: 0; } }
+</style>

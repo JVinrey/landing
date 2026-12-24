@@ -1,0 +1,21 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import FeaturedProject from "./FeaturedProject.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { featured, projects } from "../data/profile";
+---
+
+<section id="proyectos">
+  <div class="wrap">
+    <SectionHeading path="mi-trabajo" title="Proyectos seleccionados" />
+    <FeaturedProject project={featured} />
+    <div class="grid">
+      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+</style>
